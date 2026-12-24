@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Commander – Eclipse Store Algeria</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Barre du haut : logo + retour à l'accueil -->
+  <header class="container topbar">
+    <a class="logo" href="index.html">ECLIPSE STORE <em>ALGERIA</em></a>
+    <a class="btn btn-outline" href="index.html">← Retour à l’accueil</a>
+  </header>
+
+  <main class="order-page">
+    <div class="order-card">
+      <div class="order-layout">
+
+        <!-- Colonne de gauche : récapitulatif du prix -->
+        <aside class="order-aside">
+          <p class="aside-brand">ECLIPSE STORE <em>ALGERIA</em></p>
+          <img class="aside-glasses" src="images/lunettes.png" alt="Nos lunettes The Great Algerian Eclipse">
+          <dl class="summary">
+            <div><dt id="sum-label">Lunettes</dt><dd id="sum-items">–</dd></div>
+            <div><dt>Livraison</dt><dd id="sum-delivery">–</dd></div>
+            <div class="total"><dt>Total</dt><dd id="sum-total">–</dd></div>
+          </dl>
+          <p class="small">Paiement à la livraison. Nous vous appelons pour confirmer la commande.</p>
+        </aside>
+
+        <!-- Colonne de droite : le formulaire -->
+        <div class="order-main">
+          <form id="order-form">
+            <h1>Passer commande</h1>
+
+            <label>Nom et prénom
+              <input type="text" name="fullname" required autocomplete="name">
+            </label>
+
+            <label>Téléphone
+              <!-- pattern : 10 chiffres, commence par 05, 06 ou 07 -->
+              <input type="tel" name="phone" required pattern="0[567][0-9]{8}" inputmode="numeric" placeholder="05 50 00 00 00" autocomplete="tel">
+            </label>
+
+            <div class="row">
+              <label>Wilaya
+                <!-- Les options sont ajoutées par commande.js (liste WILAYAS) -->
+                <select name="wilaya" id="wilaya" required></select>
+              </label>
+              <label>Commune
+                <input type="text" name="commune" required>
+              </label>
+            </div>
+
+            <label>Mode de livraison
+              <select name="delivery" id="delivery" required></select>
+            </label>
+
+            <label id="address-label">Adresse complète
+              <input type="text" name="address" id="address" autocomplete="street-address">
+            </label>
+
+            <label>Quantité (nombre de paires)
+              <input type="number" name="quantity" id="quantity" min="1" max="5000" value="1" required>
+            </label>
+
+            <label>Remarque (facultatif)
+              <textarea name="note" rows="2"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-green btn-big full">Confirmer la commande</button>
+          </form>
+
+          <!-- Message affiché après l’envoi -->
+          <div id="order-done" hidden>
+            <h2>Merci !</h2>
+            <p>Votre commande est prête. Si WhatsApp ne s’est pas ouvert, envoyez-nous ce message :</p>
+            <textarea id="order-text" rows="9" readonly></textarea>
+            <a class="btn btn-green full" href="index.html">Retour à l’accueil</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="commande.js"></script>
+</body>
+</html>
